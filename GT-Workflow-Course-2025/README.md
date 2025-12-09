@@ -52,7 +52,7 @@
 我们模拟真实的开源软件开发流程：
 
 ### 1. 环境准备 (Pre-flight Check)
-* 阅读 `📁 01-guidebook/Tool-Setup-Guide.md`。
+* 阅读 `📁 01-guidebook/tool-setup-guide.md`。
 * 全员安装**Obsidian**和**Cherry Studio**。
 * 申请**ModelScope**API Key。
 
