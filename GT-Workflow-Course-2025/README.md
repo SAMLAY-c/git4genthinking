@@ -68,8 +68,8 @@
 ### 4. 提交作业 (Submission via PR)
 所有作业均提交至 `📁 08-Workspace` 目录下对应的模块文件夹中。
 
-1.  **Commit**: 确保存放路径正确（例如 `08-Workspace/Assignment-M07-Agent/`）。
-2.  **Push**: 推送到队长的 Fork 仓库。
+1.  **Commit**: 确保存放路径正确（例如 `08-Workspace/Assignment-M07/`）。
+2.  **Push**: 推送到队长的Fork仓库。
 3.  **Pull Request**: 由队长向**课程主仓库 (本仓库)** 发起 PR。
     * **PR 标题规范**: `[Week X - 小组名] 任务名称`
     * *例如*: `[Week 2 - 银河护卫队] 智能体开发交付`
@@ -87,7 +87,7 @@ GT-Workflow-Course-2025/
 ├── 📁 05-Templates/      # [模板] 拿来即用的 Prompt 和 Config 文件
 ├── 📁 06-Tools/          # [工具] 辅助脚本与软件下载清单
 ├── 📁 07-Assets/         # [素材] 课程演示用的图片与数据
-└── 📁 08-Workspace/      # [作业] **你们的主战场，请在此提交代码**
+└── 📁 08-Workspace/      # [作业] 你们的主战场，请在此提交代码
 ````
 
 ---
