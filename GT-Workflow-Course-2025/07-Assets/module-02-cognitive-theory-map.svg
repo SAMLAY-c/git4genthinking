@@ -2,13 +2,6 @@
   图表名称：人机协作认知理论地图 (Cognitive Theory Map)
   描述：该图表展示了如何通过整合Shannon信息论、Sweller认知负荷理论和Shneiderman人本AI理论，
        衍生出S.C.O.R.E和MVW这两个新的实操理论框架。
-  关键模块：
-  - 基础理论层：左侧(Shannon)、底部(Sweller)、右侧(Shneiderman)
-  - 整合应用层：中间核心区域(S.C.O.R.E & MVW)
-  设计决策：
-  - 垂直布局：标题与主体间距压缩至 50px (y=125开始)，整体上移。
-  - 水平布局：模块间距扩大至 70px，增强分离度。
-  - 画布调整：宽度扩至 1060px，中心点 x=530。
 -->
 <svg width="1060" height="660" viewBox="0 0 1060 660" xmlns="http://www.w3.org/2000/svg" style="background-color: white; font-family: 'Noto Sans', sans-serif;">
 
@@ -29,8 +22,6 @@
   <!-- ==================== 第一层：基础理论 (Foundation Layer) ==================== -->
 
   <!-- 1. Shannon (左侧 - 问题域) -->
-  <!-- 垂直位置上移至 y=165 (保持与中间模块的相对位置) -->
-  <!-- 水平位置 x=50, 宽 240, 结束 x=290 -->
   <g transform="translate(50, 165)">
     <rect x="0" y="0" width="240" height="220" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2" filter="url(#shadow)" />
     <!-- 标题区 -->
@@ -53,8 +44,6 @@
   </g>
 
   <!-- 2. Shneiderman (右侧 - 目标域) -->
-  <!-- 垂直位置上移至 y=165 -->
-  <!-- 水平位置：中间结束(360+340=700) + 间距70 = 770 -->
   <g transform="translate(770, 165)">
     <rect x="0" y="0" width="240" height="220" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2" filter="url(#shadow)" />
     <text x="120" y="35" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Ben Shneiderman</text>
@@ -75,8 +64,6 @@
   </g>
 
   <!-- 3. Sweller (底部 - 限制域/基石) -->
-  <!-- 垂直位置上移至 y=445 (保持与中间模块底部的相对距离) -->
-  <!-- 水平居中 x=530，宽度240，起点 x=410 -->
   <g transform="translate(410, 445)">
     <rect x="0" y="0" width="240" height="150" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2" filter="url(#shadow)" />
     <text x="120" y="35" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">John Sweller</text>
@@ -93,8 +80,6 @@
 
   <!-- ==================== 第二层：整合衍生框架 (New Synthesis Layer) ==================== -->
 
-  <!-- 垂直位置上移至 y=125 (与标题 subtitle 距离 50px) -->
-  <!-- 水平位置：Shannon结束290 + 间距70 = 360 -->
   <g transform="translate(360, 125)">
     <!-- 背景容器 -->
     <rect x="0" y="0" width="340" height="260" rx="8" fill="#F0FDF4" stroke="#34D399" stroke-width="2" filter="url(#shadow)" />
@@ -151,28 +136,25 @@
   <!-- ==================== 连接线 (Connectors) ==================== -->
 
   <!-- Shannon -> Synthesis -->
-  <!-- 连接线 y 轴对齐整合框架中心：125 + 130 = 255 -->
-  <!-- 起点 x=290, 终点 x=360 (间距 70) -->
+
   <path d="M290 255 L360 255" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)" />
   <!-- 文本居中 x=325, y微调 -->
   <text x="325" y="245" text-anchor="middle" font-size="10" fill="#2563EB">输入: 高熵问题</text>
 
   <!-- Synthesis -> Shneiderman -->
-  <!-- 起点：360+340=700, 终点 x=770 (间距 70) -->
+
   <path d="M700 255 L770 255" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)" />
   <!-- 文本居中 x=735 -->
   <text x="735" y="245" text-anchor="middle" font-size="10" fill="#2563EB">输出: 可控结果</text>
 
   <!-- Sweller -> Synthesis (向上支撑) -->
-  <!-- 中心线 x=530 -->
-  <!-- 整合框架底部 y = 125 + 260 = 385 -->
-  <!-- Sweller 顶部 y = 445 -->
+
   <path d="M530 445 L530 385" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)" />
   <!-- 文本右移 -->
   <text x="575" y="425" text-anchor="middle" font-size="10" fill="#2563EB">约束: 认知负荷</text>
 
   <!-- ==================== 许可声明 (License) ==================== -->
-  <!-- 底部上移至 y=625 -->
+
   <text x="530" y="625" text-anchor="middle" font-size="12" fill="#64748B">
       本作品采用CC-BY-SA 4.0国际许可协议进行许可，© 2025 Gitconomy Research社区
   </text>
