@@ -567,7 +567,7 @@ AI 具备一种独特的能力：它可能无法一次性写出完美的代码�
 
 本章不仅为你介绍了一套工具，更定义了一种全新的工作方式。从 **I-S-G-I-E** 模型的宏观架构，到 **SCORE** 框架的微观操控，再到 **MVW** 的实战演练，我们完整地走过了一遍知识生成的闭环。
 
-![人机协作认知理论地图]module-02-cognitive-theory-map(./../07-Assets/module-02-cognitive-theory-map.svg)
+![人机协作认知理论地图](./../07-Assets/module-02-cognitive-theory-map.svg)
 *图：人机协作认知理论地图*
 
 **工具（AI）不是目的，流（Workflow）才是资产。** 现在的任务是：打开你的 AI 工具，按照 SCORE 模型，构建并运行你的第一个 MVW。未来的知识高地，属于那些能够驾驭工作流的人。
