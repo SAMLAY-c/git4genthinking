@@ -1,0 +1,240 @@
+<!--
+  图表名称：从“原始信息”到“知识资产”的转化路径 (Knowledge Asset Transformation Path) - Standard Edition
+  描述：基于 Gitconomy DaC 设计规范标准版。展示了如何将碎片化的原始信息，经过精选、结构化、
+       Prompt封装和AI生成，最终沉淀为可复用、可检索的企业级知识资产。
+  关键模块：
+  - A层：原始信息层 (Input) - 红色风险预警
+  - B层：结构化加工层 (Process) - 蓝色(人类)与绿色(AI)协作
+  - C层：知识资产层 (Asset) - 黄色沉淀产物
+  设计决策：
+  - 配色遵循 DaC 指南 3.1：蓝色主结构，绿色标准信息，黄色高亮强调。
+  - 字体遵循 DaC 指南 4.0：Noto Sans, 主标题 22px, 正文 12px。
+-->
+<svg width="1000" height="800" viewBox="0 0 1000 800" xmlns="http://www.w3.org/2000/svg" style="background-color: white; font-family: 'Noto Sans', sans-serif;">
+  <defs>
+    <style>
+      :root {
+        /* DaC 指南 3.1 标准配色方案 */
+        --main-fill: #EFF6FF;      /* 淡蓝 */
+        --main-stroke: #60A5FA;    /* 亮蓝 */
+        --std-fill: #F0FDF4;       /* 淡绿 */
+        --std-stroke: #34D399;     /* 活力绿 */
+        --highlight-fill: #FEF9C3; /* 淡黄 */
+        --highlight-stroke: #FACC15; /* 亮黄 */
+        --card-bg: #DBEAFE;        /* 柔和蓝 */
+        --card-stroke: #3B82F6;    /* 中度蓝 */
+
+        /* 扩展配色：风险/警告 (保持视觉一致性) */
+        --risk-fill: #FEF2F2;      /* 淡红 */
+        --risk-stroke: #F87171;    /* 亮红 */
+        --risk-text: #DC2626;      /* 深红 */
+
+        /* 文本颜色 - DaC 指南 3.1 */
+        --text-main: #111827;      /* 深灰/黑 */
+        --text-body: #374151;      /* 中灰 */
+        --text-small: #6B7280;     /* 浅灰 */
+        --connector: #2563EB;      /* 深蓝连接线 */
+      }
+
+      /* 字体规范 - DaC 指南 4.0 */
+      .main-title-text { font-size: 22px; font-weight: 800; fill: var(--text-main); }
+      .title-text { font-size: 16px; font-weight: 700; fill: var(--text-main); }
+      .body-text { font-size: 12px; font-weight: 400; fill: var(--text-body); line-height: 1.5; }
+      .highlight-text { font-size: 12px; font-weight: 700; fill: var(--text-main); }
+      .small-text { font-size: 11px; font-weight: 400; fill: var(--text-small); }
+      .license-text { font-size: 12px; font-weight: 400; fill: #64748B; }
+
+      /* 组件样式 */
+      .main-box { fill: var(--main-fill); stroke: var(--main-stroke); stroke-width: 2px; }
+      .std-box { fill: var(--std-fill); stroke: var(--std-stroke); stroke-width: 2px; }
+      .highlight-box { fill: var(--highlight-fill); stroke: var(--highlight-stroke); stroke-width: 2px; }
+      .card-bg { fill: var(--card-bg); stroke: var(--card-stroke); stroke-width: 2px; }
+      .risk-box { fill: var(--risk-fill); stroke: var(--risk-stroke); stroke-width: 2px; stroke-dasharray: 6 4; }
+
+      .lane-bg { fill: #FAFAFA; stroke: #E5E7EB; stroke-width: 1px; }
+      .chip { fill: white; stroke: #E5E7EB; stroke-width: 1px; }
+
+      /* 连接线 */
+      .connector { fill: none; stroke: var(--connector); stroke-width: 2px; stroke-linecap: round; marker-end: url(#arrow); }
+      .connector-dim { fill: none; stroke: #9CA3AF; stroke-width: 1.5px; stroke-dasharray: 4 4; marker-end: url(#arrow-dim); }
+    </style>
+
+    <!-- 箭头定义 -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10Z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10Z" fill="#9CA3AF"/>
+    </marker>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- 标题区域 -->
+  <text x="500" y="50" text-anchor="middle" class="main-title-text">从“原始信息”到“知识资产”的转化路径</text>
+  <text x="500" y="75" text-anchor="middle" class="body-text">把“碎片内容”加工成可复用、可检索、可协作、可复利的资产（文档 / 模板 / 数据包 / Prompt 包 / 工作流）</text>
+
+  <!-- 图例区域 -->
+  <g transform="translate(50, 110)">
+    <!-- 人类 (蓝色/Main Box) -->
+    <rect x="0" y="0" width="80" height="24" rx="4" class="main-box" />
+    <text x="40" y="17" text-anchor="middle" class="highlight-text" fill="#2563EB">人类主导</text>
+
+    <!-- AI (绿色/Std Box) -->
+    <rect x="100" y="0" width="80" height="24" rx="4" class="std-box" />
+    <text x="140" y="17" text-anchor="middle" class="highlight-text" fill="#059669">AI 协作</text>
+
+    <!-- 资产 (黄色/Highlight Box) -->
+    <rect x="200" y="0" width="80" height="24" rx="4" class="highlight-box" />
+    <text x="240" y="17" text-anchor="middle" class="highlight-text" fill="#D97706">知识资产</text>
+
+    <!-- 风险 (红色/Risk Box) -->
+    <rect x="300" y="0" width="80" height="24" rx="4" class="risk-box" />
+    <text x="340" y="17" text-anchor="middle" class="highlight-text" fill="#DC2626">风险预警</text>
+  </g>
+
+  <!-- ==================== 泳道布局 ==================== -->
+
+  <g transform="translate(50, 160)">
+
+    <!-- A. 原始信息层 -->
+    <g>
+      <rect x="0" y="0" width="900" height="150" rx="8" class="lane-bg" />
+      <text x="15" y="25" class="title-text">A. 原始信息层 (Input)</text>
+
+      <!-- Box A1: 原始信息 -->
+      <g transform="translate(30, 45)">
+        <rect x="0" y="0" width="200" height="90" rx="6" class="chip" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">碎片化信息源</text>
+        <text x="15" y="45" class="body-text">• 网页 / 报告 / 论文</text>
+        <text x="15" y="60" class="body-text">• 会议纪要 / 聊天记录</text>
+        <text x="15" y="75" class="body-text">• 灵感 / 口头需求</text>
+      </g>
+
+      <!-- Box A2: 风险点 -->
+      <g transform="translate(260, 45)">
+        <rect x="0" y="0" width="180" height="90" rx="6" class="risk-box" />
+        <text x="15" y="25" class="highlight-text" fill="#DC2626">⚠️ “收集癖”陷阱</text>
+        <text x="15" y="45" class="body-text" fill="#7F1D1D">• 只堆积，不整理</text>
+        <text x="15" y="60" class="body-text" fill="#7F1D1D">• 信噪比极低</text>
+        <text x="15" y="75" class="body-text" fill="#7F1D1D">• 检索成本 > 获取成本</text>
+      </g>
+
+      <!-- Arrow Down -->
+      <path d="M 130 135 L 130 170" class="connector" />
+      <text x="140" y="160" class="small-text">人工精选 / 去噪</text>
+    </g>
+
+    <!-- B. 结构化加工层 -->
+    <g transform="translate(0, 180)">
+      <rect x="0" y="0" width="900" height="150" rx="8" class="lane-bg" />
+      <text x="15" y="25" class="title-text">B. 结构化加工层 (Process)</text>
+
+      <!-- B1: Curation (Blue) -->
+      <g transform="translate(30, 45)">
+        <rect x="0" y="0" width="180" height="90" rx="6" class="main-box" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">1) 精选与标注</text>
+        <text x="15" y="45" class="body-text">• 提取关键事实</text>
+        <text x="15" y="60" class="body-text">• 标注来源/可信度</text>
+        <text x="15" y="75" class="body-text">• 明确目标边界</text>
+      </g>
+
+      <path d="M 210 90 L 240 90" class="connector-dim" />
+
+      <!-- B2: Structure (Blue) -->
+      <g transform="translate(240, 45)">
+        <rect x="0" y="0" width="180" height="90" rx="6" class="main-box" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">2) 结构化编码</text>
+        <text x="15" y="45" class="body-text">• 提纲 / 表格 / 清单</text>
+        <text x="15" y="60" class="body-text">• 参数化 / JSON</text>
+        <text x="15" y="75" class="body-text">• 任务拆解</text>
+      </g>
+
+      <path d="M 420 90 L 450 90" class="connector-dim" />
+
+      <!-- B3: Prompt (Green) -->
+      <g transform="translate(450, 45)">
+        <rect x="0" y="0" width="180" height="90" rx="6" class="std-box" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">3) 语境包封装</text>
+        <text x="15" y="45" class="body-text">• 目标 + 背景 (Context)</text>
+        <text x="15" y="60" class="body-text">• 约束 + 示例 (Few-shot)</text>
+        <text x="15" y="75" class="body-text">• 输出格式规范</text>
+      </g>
+
+      <path d="M 630 90 L 660 90" class="connector" />
+
+      <!-- B4: Draft (Green) -->
+      <g transform="translate(660, 45)">
+        <rect x="0" y="0" width="180" height="90" rx="6" class="std-box" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">4) 资产生成</text>
+        <text x="15" y="45" class="body-text">• 扩写 / 归纳 / 润色</text>
+        <text x="15" y="60" class="body-text">• 分步推理 (CoT)</text>
+        <text x="15" y="75" class="body-text">• 形成迭代版本</text>
+      </g>
+    </g>
+
+    <!-- Arrow Down to Asset -->
+    <path d="M 750 315 L 750 360" class="connector" />
+    <text x="760" y="345" class="small-text">版本化沉淀</text>
+
+    <!-- C. 知识资产层 -->
+    <g transform="translate(0, 360)">
+      <rect x="0" y="0" width="900" height="150" rx="8" class="lane-bg" />
+      <text x="15" y="25" class="title-text">C. 知识资产层 (Asset)</text>
+
+      <!-- C1: Knowledge Card -->
+      <g transform="translate(30, 45)">
+        <rect x="0" y="0" width="150" height="80" rx="6" class="highlight-box" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">知识结论卡</text>
+        <text x="15" y="45" class="body-text">• 可检索 / 可引用</text>
+        <text x="15" y="60" class="body-text">• 带来源溯源</text>
+      </g>
+
+      <!-- C2: Template -->
+      <g transform="translate(200, 45)">
+        <rect x="0" y="0" width="150" height="80" rx="6" class="highlight-box" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">结构模板</text>
+        <text x="15" y="45" class="body-text">• SOP / 清单骨架</text>
+        <text x="15" y="60" class="body-text">• 拿来即用</text>
+      </g>
+
+      <!-- C3: Prompt Pack -->
+      <g transform="translate(370, 45)">
+        <rect x="0" y="0" width="150" height="80" rx="6" class="highlight-box" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">Prompt 语境包</text>
+        <text x="15" y="45" class="body-text">• 固化优秀指令</text>
+        <text x="15" y="60" class="body-text">• 团队共享复用</text>
+      </g>
+
+      <!-- C4: Deliverable -->
+      <g transform="translate(540, 45)">
+        <rect x="0" y="0" width="150" height="80" rx="6" class="highlight-box" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">可交付成果</text>
+        <text x="15" y="45" class="body-text">• 报告 / 方案 / 代码</text>
+        <text x="15" y="60" class="body-text">• 直接创造价值</text>
+      </g>
+
+      <!-- C5: Workflow -->
+      <g transform="translate(710, 45)">
+        <rect x="0" y="0" width="150" height="80" rx="6" class="highlight-box" filter="url(#shadow)" />
+        <text x="15" y="25" class="highlight-text">自动化工作流</text>
+        <text x="15" y="45" class="body-text">• Agent 配置</text>
+        <text x="15" y="60" class="body-text">• 规模化生产</text>
+      </g>
+    </g>
+
+    <!-- 总结条 -->
+    <g transform="translate(0, 530)">
+       <rect x="0" y="0" width="900" height="50" rx="4" class="card-bg" />
+       <text x="15" y="30" class="body-text" font-weight="700" fill="#1E3A8A">总结：信息不会自动变资产。必须经过“精选 → 结构化 → 语境包 → 生成 → 沉淀”的工程化链路，才能实现知识复利。</text>
+    </g>
+
+  </g>
+
+  <!-- 底部许可声明 -->
+  <text x="500" y="780" text-anchor="middle" class="license-text">
+    本作品采用 CC-BY-SA 4.0 国际许可协议进行许可，© 2025 Gitconomy Research 社区
+  </text>
+</svg>
